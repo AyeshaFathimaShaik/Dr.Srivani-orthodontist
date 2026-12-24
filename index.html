@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1024" />
+  <title>Dr. Srivani — Orthodontist | Nizamabad</title>
+  <link rel="stylesheet" href="./style.css">
+  <meta name="description"
+    content="Modern, spatial 3D orthodontic care by Dr. Srivani — Orthodontist in Nizamabad, Telangana, India." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+
+
+</head>
+
+<body>
+  <!-- WHOLE-PAGE FIXED SPATIAL LAYER:
+       3 Floating 3D Spatial Teeth + Orbital Rings & Deep-Space Light Orbs
+       drift across the entire website (including behind text) with subtle readability depth. -->
+  <div id="spatial-drift-layer" aria-hidden="true">
+    <div class="spatial-orb orb-1"></div>
+    <div class="spatial-orb orb-2"></div>
+    <div class="spatial-orb orb-3"></div>
+    <div class="spatial-orb orb-4"></div>
+
+    <canvas id="orbital-canvas"></canvas>
+
+    <div class="orbital-fallback tooth-fb-1" id="orbital-fallback-1">
+      <div class="orbital-ring-css"></div>
+      <div class="orbital-ring-css cyan"></div>
+      <img data-asset="tooth_cutout" alt="" />
+    </div>
+    <div class="orbital-fallback tooth-fb-2" id="orbital-fallback-2">
+      <div class="orbital-ring-css"></div>
+      <img data-asset="tooth_cutout" alt="" />
+    </div>
+    <div class="orbital-fallback tooth-fb-3" id="orbital-fallback-3">
+      <div class="orbital-ring-css cyan"></div>
+      <img data-asset="tooth_cutout" alt="" />
+    </div>
+  </div>
+
+  <!-- Minimal Glass Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-mark" aria-label="Dr. Srivani Orthodontist">
+        <span class="brand-name">Dr. Srivani</span>
+        <span class="brand-role">ORTHODONTIST</span>
+      </a>
+
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#treatments">Pathways</a></li>
+          <li><a href="#smile">Smile</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-primary nav-cta">Book Consultation</a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false"
+          aria-controls="mobile-drawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <a href="#home">Home</a>
+    <a href="#treatments">Pathways to Aligners</a>
+    <a href="#smile">Smile Confidence</a>
+    <a href="#about">About Dr. Srivani</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact" class="btn btn-primary">Book Your Consultation</a>
+  </div>
+
+  <main>
+    <!-- =======================================================================
+         1. HERO — OPEN TYPOGRAPHY FLOATING OVER TOOTH+RING, CHAIR, TOOLS & SCANNER
+         ======================================================================= -->
+    <section class="hero" id="home">
+      <div class="container hero-split">
+        <div class="hero-content">
+          <!-- <div class="hero-brand">
+            <strong>Dr. Srivani</strong>
+            <span>ORTHODONTIST</span>
+          </div> -->
+          <h2>Your Smile. <span class="line-accent">Your Signature.</span></h2>
+          <p class="hero-sub">Every Smile Deserves Its Moment.</p>
+          <p class="hero-copy"> Crooked teeth? Smile insecurities? Your smile isn't quite matching your vibe?
+
+            Relax, we've got you covered. Let's architect your smile.
+
+            From modern braces to clear aligners, we blend personalised orthodontic care, cutting-edge technology and
+            precision to create a smile that feels naturally, confidently you.
+
+            Yup! Your smile era starts here. ✨</p>
+          <div class="hero-ctas">
+            <a href="#treatments" class="btn btn-primary">Explore Treatments</a>
+            <a href="#contact" class="btn btn-ghost">Book Your Consultation</a>
+          </div>
+          <div class="hero-location"><i></i>Nizamabad, Telangana, India</div>
+        </div>
+        <div class="hero-chair-stage" id="hero-chair-stage" data-parallax-media data-tilt-dir="0.6">
+          <div class="chair-aura" aria-hidden="true"></div>
+          <div class="chair-float-wrap">
+            <img data-asset="chair_scene"
+              alt="3D spatial dental chair with reclining patient and female orthodontist" />
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll-line" aria-hidden="true"></div>
+    </section>
+
+    <!-- =======================================================================
+         2. PATHWAYS TO ALIGNERS — FLOATY BY DEFAULT, ZERO CLICKING
+         ======================================================================= -->
+    <section class="block" id="treatments">
+      <div class="container">
+        <div class="pathways-head reveal-item">
+          <span class="eyebrow">Pathways to Aligners</span>
+          <h2 class="section-title">Three pathways to a <span class="accent-italic">confident</span> smile.</h2>
+          <p class="section-sub">From reliable fixed systems to optical-grade transparent aligners, crafted around
+            natural harmony.</p>
+        </div>
+
+        <div class="pathways-stack">
+          <!-- 01 Metal Braces -->
+          <article class="pathway-row reveal-item">
+            <div class="pathway-visual" data-parallax-media data-tilt-dir="1">
+              <div class="pathway-aura"></div>
+              <div class="pathway-float" style="--p-dur:6.6s; --p-delay:-0.5s;">
+                <img data-asset="braces" alt="3D spatial metal braces on dental arch" loading="lazy" />
+              </div>
+            </div>
+            <div class="pathway-copy">
+              <span class="pathway-step">01 · Fixed System</span>
+              <h3>Metal Braces</h3>
+              <p>A reliable orthodontic solution designed to correct alignment and improve your smile.</p>
+              <ul class="p-list">
+                <li>Effective across simple spacing as well as complex bite alignment</li>
+                <li>Compact, durable low-profile stainless steel brackets</li>
+                <li>Precise archwire guidance tailored at every visit</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- 02 Ceramic Braces -->
+          <article class="pathway-row reverse reveal-item">
+            <div class="pathway-visual" data-parallax-media data-tilt-dir="-1">
+              <div class="pathway-aura cyan"></div>
+              <div class="pathway-float" style="--p-dur:7.4s; --p-delay:-1.8s;">
+                <img data-asset="ceramic" alt="3D spatial translucent ceramic braces" loading="lazy" />
+              </div>
+            </div>
+            <div class="pathway-copy">
+              <span class="pathway-step">02 · Subtle Blend</span>
+              <h3>Ceramic Braces</h3>
+              <p>A more discreet orthodontic option featuring tooth-coloured brackets for a subtle appearance.</p>
+              <ul class="p-list">
+                <li>Translucent tooth-coloured brackets blend softly with natural enamel</li>
+                <li>Dependable fixed archwire control with lower visual contrast</li>
+                <li>Smooth contoured edges designed for everyday comfort</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- 03 Clear Aligners -->
+          <article class="pathway-row aligner-row reveal-item">
+            <div class="pathway-visual" data-parallax-media data-tilt-dir="1">
+              <div class="pathway-aura cyan"></div>
+              <div class="pathway-float">
+                <img data-asset="aligners" alt="3D spatial transparent clear aligners" loading="lazy" />
+              </div>
+            </div>
+            <div class="pathway-copy">
+              <span class="pathway-step">03 · Near-Invisible</span>
+              <h3>Clear Aligners</h3>
+              <p>A modern orthodontic treatment using transparent removable aligners to gradually improve tooth
+                alignment.</p>
+              <ul class="p-list">
+                <li>Optical-grade transparent trays for a nearly invisible daily profile</li>
+                <li>Removable for meals, brushing, and special occasions</li>
+                <li>Custom staged sequence planned digitally around your smile</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         3. SMILE CONFIDENCE — MODERN EDITORIAL PORTRAIT
+         ======================================================================= -->
+    <section class="block" id="smile">
+      <div class="container smile-grid">
+        <div class="reveal-item">
+          <span class="eyebrow">Smile Confidence</span>
+          <h2 class="section-title">Designed around natural <span class="accent-italic">radiance</span>.</h2>
+          <p class="section-sub">
+            Thoughtful orthodontics aligns more than teeth—it complements your facial balance so every genuine smile
+            shines effortlessly.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.85rem; margin-top:1.75rem;">
+            <a href="#contact" class="btn btn-primary">Plan Your Smile</a>
+          </div>
+        </div>
+
+        <div class="smile-portrait-float reveal-item" data-parallax-media data-tilt-dir="-0.5">
+          <div class="smile-portrait-inner">
+            <img data-asset="smile" alt="Portrait of a modern smiling young woman" loading="lazy" />
+            <div class="smile-sheen" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         4. ABOUT DR. SRIVANI
+         ======================================================================= -->
+    <section class="block" id="about">
+      <div class="container">
+        <span class="eyebrow">About</span>
+        <h2 class="section-title">Personalised care, tailored to <span class="accent-italic">you</span>.</h2>
+
+        <div class="about-grid">
+          <div class="portrait-placeholder reveal-item">
+            <span class="portrait-tag">Portrait Placeholder</span>
+            <div class="portrait-avatar" aria-hidden="true">
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M5 20a7 7 0 0 1 14 0"></path>
+              </svg>
+            </div>
+            <div class="portrait-foot">
+              <h4>Dr. Srivani</h4>
+              <p>ORTHODONTIST</p>
+            </div>
+          </div>
+
+          <div class="about-copy reveal-item">
+            <h3>Dr. Srivani</h3>
+            <div class="about-role">ORTHODONTIST · NIZAMABAD, TELANGANA</div>
+            <p>
+              Every smile is personal. Dr. Srivani focuses on individualised orthodontic planning and gradual, healthy
+              smile transformation—guiding patients through metal braces, ceramic braces, and clear aligners with
+              clarity and unhurried attention.
+            </p>
+            <p>
+              From initial evaluation through every adjustment and retainer check, care is centred on honest
+              communication, comfort, and results that feel natural to you.
+            </p>
+
+            <div class="pillars">
+              <div class="pillar">
+                <strong>Personalised Plans</strong>
+                <span>Shaped around your alignment goals and routine.</span>
+              </div>
+              <div class="pillar">
+                <strong>Clear Guidance</strong>
+                <span>Transparent walkthrough of every appliance option.</span>
+              </div>
+              <div class="pillar">
+                <strong>Modern Workflow</strong>
+                <span>Digital scanning in a calm, contemporary space.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         5. FAQ ACCORDION
+         ======================================================================= -->
+    <section class="block" id="faq">
+      <div class="container faq-grid">
+        <div class="reveal-item">
+          <span class="eyebrow">FAQ</span>
+          <h2 class="section-title">Answers before you <span class="accent-italic">begin</span>.</h2>
+        </div>
+
+        <div class="faq-list reveal-item" id="faq-list">
+          <div class="faq-item open">
+            <button class="faq-trigger" type="button" aria-expanded="true">
+              <span>What is orthodontic treatment?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p>Orthodontic treatment gently aligns teeth and balances how the upper and lower jaws meet—enhancing
+                  smile appearance while making teeth easier to keep clean and comfortable to bite with.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>How long does braces treatment take?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p>Timelines depend on individual spacing, crowding, and bite goals. Many comprehensive plans take
+                  around 12 to 24 months, with your personalised estimate shared after an in-person evaluation with Dr.
+                  Srivani.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Are clear aligners suitable for everyone?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p>Clear aligners work well for many mild to moderate alignment and spacing concerns. Complex tooth or
+                  bite movements may sometimes respond better to fixed braces, assessed during your consultation.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Are ceramic braces better than metal braces?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p>Both use reliable fixed bracket-and-wire mechanics. Ceramic braces offer a subtler tooth-coloured
+                  look, while metal braces are compact and sturdy—the ideal option depends on your goals and preference.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Is orthodontic treatment painful?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p>Mild pressure or tenderness can occur for a few days after starting braces, adjustments, or switching
+                  to a new aligner tray. This temporary feeling settles quickly as teeth adapt.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>How can I book a consultation?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p>Reach out directly through the WhatsApp consultation option below to share your preferred visit time
+                  and treatment interest.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         6. CONTACT & CONSULTATION
+         ======================================================================= -->
+    <section class="block" id="contact">
+      <div class="container contact-grid">
+        <div class="reveal-item">
+          <span class="eyebrow">Consultation</span>
+          <h2 class="section-title">Your Journey to a Confident Smile <span class="accent-italic">Starts Here.</span>
+          </h2>
+          <p class="section-sub">
+            Connect with Dr. Srivani — Orthodontist in Nizamabad, Telangana to schedule your personalised visit.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.85rem; margin-top:1.75rem;">
+            <button class="btn btn-primary" id="whatsapp-cta" type="button">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path
+                  d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+                </path>
+              </svg>
+              Book via WhatsApp
+            </button>
+          </div>
+        </div>
+
+        <div class="contact-list reveal-item">
+          <div class="contact-row">
+            <small>Specialist</small>
+            <span>Dr. Srivani — Orthodontist</span>
+          </div>
+          <div class="contact-row">
+            <small>Location</small>
+            <span>Nizamabad, Telangana, India</span>
+          </div>
+          <div class="contact-row">
+            <small>WhatsApp / Phone</small>
+            <span id="cfg-phone">Clinic number ready to configure</span>
+          </div>
+          <div class="contact-row">
+            <small>Clinic Address &amp; Hours</small>
+            <span id="cfg-address">Nizamabad, Telangana — address &amp; hours placeholder</span>
+          </div>
+          <div class="contact-row">
+            <small>Email</small>
+            <span id="cfg-email">Email placeholder</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="brand-mark">
+        <span class="brand-name">Dr. Srivani</span>
+        <span class="brand-role">ORTHODONTIST</span>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#treatments">Pathways</a>
+        <a href="#smile">Smile</a>
+        <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div style="font-size:0.82rem;">Nizamabad, Telangana, India</div>
+    </div>
+  </footer>
+
+  <!-- Discreet Floating WhatsApp Action on Mobile -->
+  <button class="mobile-wa-fab" id="mobile-wa-fab" type="button" aria-label="Book consultation on WhatsApp">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path
+        d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+      </path>
+    </svg>
+    WhatsApp
+  </button>
+
+  <!-- WhatsApp Consultation Sheet -->
+  <div class="modal-backdrop" id="wa-modal" role="dialog" aria-modal="true" aria-labelledby="wa-title">
+    <div class="modal-box">
+      <button class="modal-close" type="button" data-close-modal="wa-modal" aria-label="Close">×</button>
+      <span class="eyebrow" style="margin-bottom:0.35rem;">Consultation</span>
+      <h3 id="wa-title" style="font-family:var(--font-display); font-size:1.5rem; font-weight:500;">Message Dr.
+        Srivani's Clinic</h3>
+      <p id="wa-subtitle" style="color:var(--slate); margin-top:0.4rem; font-size:0.9rem;"></p>
+      <form class="wa-form" id="wa-form">
+        <div>
+          <label for="wa-name">Your Name</label>
+          <input id="wa-name" type="text" placeholder="Your full name" required />
+        </div>
+        <div>
+          <label for="wa-interest">Treatment</label>
+          <select id="wa-interest">
+            <option value="General Orthodontic Consultation">General Orthodontic Consultation</option>
+            <option value="Metal Braces">Metal Braces</option>
+            <option value="Ceramic Braces">Ceramic Braces</option>
+            <option value="Clear Aligners">Clear Aligners</option>
+          </select>
+        </div>
+        <div>
+          <label for="wa-notes">Preferred Time or Note</label>
+          <textarea id="wa-notes" placeholder="Example: Weekday evening consultation"></textarea>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.7rem;">
+          <button type="submit" class="btn btn-primary" id="wa-submit-btn">Continue to WhatsApp</button>
+          <button type="button" class="btn btn-ghost" id="wa-copy-btn">Copy Message</button>
+        </div>
+        <div class="copy-feedback" id="wa-feedback" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Three.js for the 3D Tooth + Orbital Ring -->
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js" defer></script>
+
+  <script type="module" src="./script.js"></script>
+</body>
+
+</html>
